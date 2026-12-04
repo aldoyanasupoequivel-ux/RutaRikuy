@@ -9,7 +9,7 @@ import { AppCard } from '@/components/app-card';
 import { AppTextInput } from '@/components/app-text-input';
 import { BrandWordmark } from '@/components/brand-wordmark';
 import { colors, fontFamilies, fontSizes, radii, spacing } from '@/constants/theme';
-import { normalizeApiUrl, saveApiUrl, useApiUrl } from '@/lib/config';
+import { getDetectedApiUrl, normalizeApiUrl, saveApiUrl, useApiUrl } from '@/lib/config';
 
 const roles = [
   {
@@ -60,13 +60,18 @@ export default function WelcomeScreen() {
 
   async function testConnection() {
     setTestState('Probando…');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+
     try {
       const target = normalizeApiUrl(draftUrl);
-      const response = await fetch(`${target}/api/v1/health`);
+      const response = await fetch(`${target}/api/v1/health`, { signal: controller.signal });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       setTestState('Conexión correcta con la API.');
     } catch {
       setTestState('No se pudo conectar. Revisa la IP y que la API esté encendida.');
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
@@ -196,12 +201,18 @@ export default function WelcomeScreen() {
             />
             <Text style={styles.modalHint}>
               Emulador Android: http://10.0.2.2:3000{'\n'}
-              Teléfono físico: http://IP-DE-TU-LAPTOP:3000
+              Teléfono físico: http://IP-DE-TU-LAPTOP:3000{'\n'}
+              Detectado automáticamente: {getDetectedApiUrl()}
             </Text>
 
             {testState ? <Text style={styles.testState}>{testState}</Text> : null}
 
             <View style={styles.modalActions}>
+              <AppButton
+                label="Usar servidor detectado"
+                onPress={() => setDraftUrl(getDetectedApiUrl())}
+                variant="ghost"
+              />
               <AppButton
                 label="Probar conexión"
                 onPress={() => void testConnection()}
