@@ -17,6 +17,7 @@ import type { AdminRoute } from '@/lib/types';
 
 const routeColors = [
   { label: 'Naranja', value: '#F58220' },
+  { label: 'Blanco', value: '#FFFFFF' },
   { label: 'Azul marino', value: '#102B4E' },
 ];
 
@@ -256,6 +257,8 @@ const styles = StyleSheet.create({
   colorBar: {
     width: 6,
     borderRadius: 3,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   routeTextBox: {
     flex: 1,

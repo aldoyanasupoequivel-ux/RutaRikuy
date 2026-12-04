@@ -51,7 +51,7 @@ async function main() {
       `INSERT INTO routes (id, code, name, color, description, path, is_active)
        VALUES
          ($1, 'DEMO-1', 'Ruta Demo 1 · Centro', '#F58220', 'Recorrido demostrativo por el centro de Huamanga.', $2::jsonb, true),
-         ($3, 'DEMO-2', 'Ruta Demo 2 · Mercado', '#102B4E', 'Recorrido demostrativo hacia el mercado.', $4::jsonb, true)
+         ($3, 'DEMO-2', 'Ruta Demo 2 · Mercado', '#FFFFFF', 'Recorrido demostrativo hacia el mercado.', $4::jsonb, true)
        ON CONFLICT (code) DO UPDATE
        SET name = EXCLUDED.name, color = EXCLUDED.color, description = EXCLUDED.description,
            path = EXCLUDED.path, is_active = true`,

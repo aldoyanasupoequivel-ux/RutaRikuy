@@ -81,6 +81,8 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   label: {
     fontFamily: fontFamilies.bold,
