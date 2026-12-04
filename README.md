@@ -127,6 +127,19 @@ docs/        Documentación de planificación
 | `npm run build`      | Build de API y paquete compartido  |
 | `npm run format`     | Prettier                           |
 
+## Documentación
+
+- [Guía rápida para ejecutar en otra PC](docs/GUIA_RAPIDA.md)
+- [Plan maestro](docs/00-plan-maestro.md)
+- [Arquitectura](docs/01-arquitectura.md)
+- [Diseño UI/UX](docs/02-ui-ux.md)
+- [Seguridad](docs/03-seguridad.md)
+- [Pruebas](docs/04-pruebas.md)
+- [Datos del piloto](docs/05-datos-piloto.md)
+- [Despliegue](docs/06-despliegue.md)
+- [Spikes de Fase 0](docs/spikes/fase-0.md)
+- [ADRs](docs/adr)
+
 ## Recursos de marca
 
 El logotipo definitivo se coloca en:
@@ -143,4 +156,4 @@ La carpeta `docs/` conserva la planificación inicial del proyecto. El alcance i
 
 ## Git
 
-No se ha creado ningún commit ni se ha publicado nada en GitHub desde este entorno. Los cambios están en el árbol de trabajo para tu revisión.
+El proyecto está publicado en https://github.com/aldoyanasupoequivel-ux/RutaRikuy. La rama `main` contiene el prototipo actualizado.
