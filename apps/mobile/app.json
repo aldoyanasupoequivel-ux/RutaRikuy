@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "RutaRikuy",
+    "slug": "rutarikuy",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["android"],
+    "userInterfaceStyle": "light",
+    "scheme": "rutarikuy",
+    "icon": "./assets/brand/icon.png",
+    "android": {
+      "package": "pe.rutarikuy.app",
+      "versionCode": 1,
+      "allowBackup": false,
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#102B4E",
+        "foregroundImage": "./assets/brand/adaptive-icon-foreground.png"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#102B4E",
+          "image": "./assets/brand/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain"
+        }
+      ],
+      "expo-location"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

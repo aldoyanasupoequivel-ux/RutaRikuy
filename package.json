@@ -1,0 +1,41 @@
+{
+  "name": "rutarikuy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RutaRikuy - seguimiento de transporte público en tiempo real para Huamanga, Ayacucho.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @rutarikuy/api",
+    "dev:mobile": "npm run start -w @rutarikuy/mobile",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f db",
+    "db:setup": "npm run db:setup -w @rutarikuy/api"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "engine.io-client": {
+      "ws": "8.23.1"
+    }
+  },
+  "devDependencies": {
+    "fdir": "^6.5.0",
+    "prettier": "^3.6.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

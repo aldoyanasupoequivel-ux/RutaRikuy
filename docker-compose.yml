@@ -1,0 +1,23 @@
+name: rutarikuy
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: rutarikuy-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rutarikuy}
+      POSTGRES_USER: ${POSTGRES_USER:-rutarikuy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rutarikuy_dev_only}
+    ports:
+      - '${POSTGRES_PORT:-5433}:5432'
+    volumes:
+      - rutarikuy_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-rutarikuy} -d ${POSTGRES_DB:-rutarikuy}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  rutarikuy_pgdata:
